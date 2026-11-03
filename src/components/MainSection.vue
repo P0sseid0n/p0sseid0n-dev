@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, type Ref } from 'vue'
 import IconSync from '~icons/material-symbols/sync'
 import IconArrowDownward from '~icons/material-symbols/arrow-downward'
 import { prefersReducedMotion } from '@/utils/motion'
+import AsciiTrident from './AsciiTrident.vue'
 
 const currentName = ref('P0sseid0n')
 // Nome final da troca; currentName pode estar no meio da digitação
@@ -69,7 +70,34 @@ async function toggleText(text: string, refVar: Ref<string>) {
 const nameTyping = ref(false)
 let nameRun = 0
 
+// Easter egg: cliques seguidos no adesivo fazem o tridente subir do pé da seção
+const CLICKS_TO_TRIDENT = 5
+const CLICK_WINDOW = 1_000
+// Igual à duração de .trident-rise
+const TRIDENT_TIME = 4_000
+
+const tridentVisible = ref(false)
+let clickCount = 0
+let lastClick = 0
+let tridentTimeoutId: ReturnType<typeof setTimeout>
+
+function countClick() {
+  if (tridentVisible.value) return
+
+  const now = Date.now()
+  clickCount = now - lastClick < CLICK_WINDOW ? clickCount + 1 : 1
+  lastClick = now
+  if (clickCount < CLICKS_TO_TRIDENT) return
+
+  clickCount = 0
+  tridentVisible.value = true
+  tridentTimeoutId = setTimeout(() => {
+    tridentVisible.value = false
+  }, TRIDENT_TIME)
+}
+
 async function toggleName() {
+  countClick()
   targetName.value = otherName.value
   rotationIcon.value += 360
 
@@ -95,6 +123,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearTimeout(timeoutId)
+  clearTimeout(tridentTimeoutId)
 })
 </script>
 
@@ -104,6 +133,12 @@ onUnmounted(() => {
     <div
       class="absolute inset-0 z-0 bg-grid-pattern opacity-20 light:opacity-60 pointer-events-none"
     ></div>
+    <div
+      v-if="tridentVisible"
+      class="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden"
+    >
+      <AsciiTrident class="trident-rise text-sm text-accent md:text-base" />
+    </div>
     <div
       class="relative z-10 mx-auto flex w-full max-w-240 flex-col items-center gap-6 px-4 text-center"
     >
@@ -187,5 +222,27 @@ onUnmounted(() => {
   background-size: 40px 40px;
   mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Sobe e desce de linha em linha: são 8 linhas de texto, por isso steps(8) */
+.trident-rise {
+  animation: trident-rise 4s both;
+}
+
+@keyframes trident-rise {
+  0% {
+    transform: translateY(100%);
+    animation-timing-function: steps(8);
+  }
+  15% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(0);
+    animation-timing-function: steps(8);
+  }
+  100% {
+    transform: translateY(100%);
+  }
 }
 </style>

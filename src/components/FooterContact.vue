@@ -5,6 +5,7 @@ import IconGithub from '~icons/simple-icons/github'
 import IconLinkedin from '~icons/simple-icons/linkedin'
 import IconX from '~icons/simple-icons/x'
 import AnimationMagnet from './AnimationMagnet.vue'
+import AsciiTrident from './AsciiTrident.vue'
 
 const year = new Date().getFullYear()
 </script>
@@ -74,7 +75,8 @@ const year = new Date().getFullYear()
           <IconX class="size-6" />
         </a>
       </div>
-      <div class="mt-10 text-xs text-fg-subtle font-mono">
+      <AsciiTrident class="mt-12 text-[0.5625rem] text-accent" />
+      <div class="mt-6 text-xs text-fg-subtle font-mono">
         © {{ year }} P0sseid0n. Todos os direitos reservados.
       </div>
     </div>

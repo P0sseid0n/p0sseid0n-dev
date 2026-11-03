@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useHead } from '@unhead/vue'
 import fontLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url'
+import { logSignature } from './utils/ascii'
 import TopBar from './components/TopBar.vue'
 import MainSection from './components/MainSection.vue'
 import AboutSection from './components/AboutSection.vue'
@@ -14,6 +16,8 @@ useHead({
   // Baixa a fonte junto com o CSS, em vez de só depois de o CSS ser lido
   link: [{ rel: 'preload', href: fontLatin, as: 'font', type: 'font/woff2', crossorigin: '' }],
 })
+
+onMounted(logSignature)
 </script>
 
 <template>
