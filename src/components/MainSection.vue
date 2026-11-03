@@ -15,8 +15,8 @@ const roles = [
   'Front-end',
   'Back-end',
   'Fullstack',
-  'Javascript',
-  'Typescript',
+  'JavaScript',
+  'TypeScript',
   'Vue.js',
   'React.js',
   'Node.js',
@@ -158,6 +158,7 @@ onUnmounted(() => {
         <button
           class="absolute right-0 -top-9 md:-right-16 md:top-4 rotate-6 md:rotate-12 opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
           type="button"
+          :aria-label="`aka ${otherName}: trocar o nome exibido`"
           @click="toggleName"
         >
           <div
@@ -178,7 +179,17 @@ onUnmounted(() => {
         class="flex items-center gap-2 text-2xl md:text-4xl font-medium text-fg-muted tracking-tight"
       >
         <span>Dev</span>
-        <span class="font-semibold text-accent">{{ role }}</span>
+        <!-- Os cargos invisíveis reservam a largura do maior: sem isso a linha centralizada anda a cada letra -->
+        <span class="grid justify-items-start whitespace-nowrap font-semibold text-accent">
+          <span
+            v-for="item in roles"
+            :key="item"
+            class="role-ghost invisible [grid-area:1/1]"
+            :data-text="item"
+            aria-hidden="true"
+          ></span>
+          <span class="[grid-area:1/1]">{{ role }}</span>
+        </span>
       </p>
 
       <div class="flex flex-wrap justify-center gap-3 mt-6">
@@ -205,7 +216,7 @@ onUnmounted(() => {
       </p>
     </div>
     <a
-      class="absolute bottom-6 right-4 z-10 flex items-center gap-1 font-mono text-xs text-fg-soft transition-colors hover:text-accent md:right-8"
+      class="absolute bottom-6 right-4 z-10 -my-3.5 flex items-center gap-1 py-3.5 font-mono text-xs text-fg-soft transition-colors hover:text-accent md:right-8"
       href="#sobre"
     >
       role<span class="sr-only"> até a seção Sobre</span>
@@ -222,6 +233,11 @@ onUnmounted(() => {
   background-size: 40px 40px;
   mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
   -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Em ::before para os cargos repetidos não entrarem no texto da página (buscadores e IAs) */
+.role-ghost::before {
+  content: attr(data-text);
 }
 
 /* Sobe e desce de linha em linha: são 8 linhas de texto, por isso steps(8) */

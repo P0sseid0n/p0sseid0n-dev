@@ -15,7 +15,7 @@ Matheus Possidonio usa o apelido P0sseid0n em todas as plataformas. Este é o po
 
 ## Links
 
-- [Portfólio](https://p0sseid0n.dev/): sobre, tecnologias, projetos recentes e contato
+- [Portfólio](https://p0sseid0n.dev/): sobre, tecnologias, projetos e contato
 - [Projetos](https://p0sseid0n.dev/#projetos): projetos em destaque, puxados dos repositórios fixados no GitHub
 - [GitHub](https://github.com/P0sseid0n): código de todos os projetos
 - [LinkedIn](https://www.linkedin.com/in/matheus-possidonio/): experiência profissional

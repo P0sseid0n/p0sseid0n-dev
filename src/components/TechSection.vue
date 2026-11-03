@@ -66,7 +66,7 @@ const technologies = [
   { name: 'Vitest', icon: SiVitest },
   { name: 'Cypress', icon: SiCypress },
   { name: 'Linux', icon: SiLinux },
-  { name: 'Github', icon: SiGithub },
+  { name: 'GitHub', icon: SiGithub },
   { name: 'VS Code', icon: SiVisualstudiocode },
   { name: 'Webpack', icon: SiWebpack },
   { name: 'Vite', icon: SiVite },

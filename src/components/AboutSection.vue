@@ -390,8 +390,9 @@ onUnmounted(() => {
         ref="cardRef"
         class="rounded-2xl bg-card border border-card-border shadow-card p-6 sm:p-8 md:p-12 relative overflow-clip"
       >
+        <!-- Abaixo do lg o texto ocupa o card todo e a digital ficaria atrás dele -->
         <div
-          class="absolute top-[50%] -translate-y-[50%] right-0 p-12 pointer-events-none"
+          class="absolute top-[50%] -translate-y-[50%] right-0 hidden p-12 pointer-events-none lg:block"
           aria-hidden="true"
         >
           <div class="fingerprint relative" :class="`is-${scan}`">

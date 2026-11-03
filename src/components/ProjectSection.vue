@@ -74,6 +74,9 @@ const projects: Project[] = pinnedRepos
     }
   })
 
+// Abaixo disso o número passa a impressão de projeto pouco usado
+const MIN_STARS_TO_SHOW = 5
+
 const moreInTitle = projects.length === MAX_PROJECTS
 const reposUrl = 'https://github.com/P0sseid0n?tab=repositories'
 </script>
@@ -81,10 +84,10 @@ const reposUrl = 'https://github.com/P0sseid0n?tab=repositories'
 <template>
   <section class="w-full max-w-240 mx-auto px-4 pt-16 pb-20" id="projetos">
     <SectionTitle path="projetos">
-      Projetos recentes
+      Projetos
       <template v-if="moreInTitle" #action>
         <a
-          class="flex items-center gap-1 font-mono text-sm text-fg-subtle hover:text-accent transition-colors"
+          class="-my-2.5 flex items-center gap-1 py-2.5 font-mono text-sm text-fg-subtle hover:text-accent transition-colors"
           :href="reposUrl"
           target="_blank"
           rel="noopener"
@@ -103,7 +106,8 @@ const reposUrl = 'https://github.com/P0sseid0n?tab=repositories'
         <div class="flex items-start justify-between gap-4 mb-3">
           <h3 class="font-semibold text-xl tracking-tight text-fg">{{ project.title }}</h3>
           <a
-            class="flex items-center gap-1 text-sm font-mono tabular-nums text-fg-subtle hover:text-fg transition-colors"
+            v-if="project.stars >= MIN_STARS_TO_SHOW"
+            class="-m-2.5 flex items-center gap-1 p-2.5 text-sm font-mono tabular-nums text-fg-subtle hover:text-fg transition-colors"
             :href="project.codeLink"
             target="_blank"
             rel="noopener"
@@ -132,7 +136,7 @@ const reposUrl = 'https://github.com/P0sseid0n?tab=repositories'
         </ul>
         <div class="flex items-center gap-4 mt-auto pt-4 border-t border-card-border">
           <a
-            class="text-sm font-semibold text-fg hover:text-accent transition-colors flex items-center gap-1.5"
+            class="-my-2.5 py-2.5 text-sm font-semibold text-fg hover:text-accent transition-colors flex items-center gap-1.5"
             :href="project.codeLink"
             target="_blank"
             rel="noopener"
@@ -142,7 +146,7 @@ const reposUrl = 'https://github.com/P0sseid0n?tab=repositories'
           </a>
           <a
             v-if="project.previewLink"
-            class="text-sm font-semibold text-fg hover:text-accent transition-colors flex items-center gap-1.5"
+            class="-my-2.5 py-2.5 text-sm font-semibold text-fg hover:text-accent transition-colors flex items-center gap-1.5"
             :href="project.previewLink"
             target="_blank"
             rel="noopener"

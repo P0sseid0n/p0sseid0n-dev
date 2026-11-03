@@ -1,13 +1,39 @@
 <script setup lang="ts">
+import { onUnmounted, ref } from 'vue'
+import IconCheck from '~icons/material-symbols/check'
+import IconContentCopy from '~icons/material-symbols/content-copy'
 import IconMail from '~icons/material-symbols/mail'
 import IconDownload from '~icons/material-symbols/download'
 import IconGithub from '~icons/simple-icons/github'
 import IconLinkedin from '~icons/simple-icons/linkedin'
 import IconX from '~icons/simple-icons/x'
-import AnimationMagnet from './AnimationMagnet.vue'
 import AsciiTrident from './AsciiTrident.vue'
 
 const year = new Date().getFullYear()
+
+const EMAIL = 'matheuspossidoniom@outlook.com'
+const COPIED_TIME = 2_000
+
+const copied = ref(false)
+let copiedTimeoutId: ReturnType<typeof setTimeout>
+
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(EMAIL)
+  } catch {
+    // Sem acesso à área de transferência: o endereço continua na tela para copiar à mão
+    return
+  }
+  copied.value = true
+  clearTimeout(copiedTimeoutId)
+  copiedTimeoutId = setTimeout(() => {
+    copied.value = false
+  }, COPIED_TIME)
+}
+
+onUnmounted(() => {
+  clearTimeout(copiedTimeoutId)
+})
 </script>
 
 <template>
@@ -27,18 +53,36 @@ const year = new Date().getFullYear()
         e-mail.
       </p>
 
-      <div class="flex flex-wrap justify-center gap-4">
-        <AnimationMagnet :padding="48">
+      <!-- w-full dá uma largura de referência ao max-w-full da barra: em telas estreitas o e-mail corta com reticências -->
+      <div class="flex w-full flex-wrap justify-center gap-4">
+        <div class="flex h-12 max-w-full min-w-0 rounded-lg border border-border-strong">
+          <span
+            class="min-w-0 select-all truncate self-center pl-3 font-mono text-xs text-fg-soft sm:pl-4 sm:text-sm"
+            :title="EMAIL"
+            >{{ EMAIL }}</span
+          >
+          <button
+            class="flex w-11 shrink-0 items-center justify-center text-fg-muted transition-colors hover:text-accent cursor-pointer"
+            type="button"
+            aria-label="Copiar e-mail"
+            @click="copyEmail"
+          >
+            <IconCheck v-if="copied" class="text-lg text-accent" />
+            <IconContentCopy v-else class="text-lg" />
+          </button>
+          <!-- As margens negativas cobrem a borda da barra: o azul vai até a beirada -->
           <a
-            class="inline-flex items-center gap-2 rounded-lg bg-accent text-on-accent px-6 py-3 font-semibold transition-[background-color,box-shadow,transform] duration-200 hover:bg-accent-hover hover:shadow-glow active:scale-[0.98]"
-            href="mailto:matheuspossidoniom@outlook.com"
+            class="-my-px -mr-px flex shrink-0 items-center gap-2 rounded-r-lg bg-accent px-3.5 font-semibold text-on-accent transition-[background-color,box-shadow] duration-200 hover:bg-accent-hover hover:shadow-glow sm:px-5"
+            :href="`mailto:${EMAIL}`"
+            aria-label="Enviar e-mail"
           >
             <IconMail class="text-lg" />
-            Enviar e-mail
+            <span class="hidden sm:inline">Enviar</span>
           </a>
-        </AnimationMagnet>
+          <span class="sr-only" aria-live="polite">{{ copied ? 'E-mail copiado' : '' }}</span>
+        </div>
         <a
-          class="inline-flex items-center gap-2 rounded-lg border border-border-strong text-fg-soft px-6 py-3 font-semibold transition-[border-color,color,transform] duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
+          class="inline-flex h-12 items-center gap-2 rounded-lg border border-border-strong text-fg-soft px-6 font-semibold transition-[border-color,color,transform] duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
           href="https://docs.google.com/document/d/1rLACVhPBc8_sdbDZ1i05ssPZ02NsAOq3yxJHEB-PdH4/export?format=pdf&tab=1"
           download
         >
@@ -76,9 +120,7 @@ const year = new Date().getFullYear()
         </a>
       </div>
       <AsciiTrident class="mt-12 text-[0.5625rem] text-accent" />
-      <div class="mt-6 text-xs text-fg-subtle font-mono">
-        © {{ year }} P0sseid0n. Todos os direitos reservados.
-      </div>
+      <div class="mt-6 text-xs text-fg-subtle font-mono">© {{ year }} P0sseid0n</div>
     </div>
   </footer>
 </template>
